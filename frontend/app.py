@@ -18,6 +18,7 @@ from PIL import Image, ImageTk
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
 import model
 import db
@@ -45,19 +46,14 @@ class App:
         # Initialize database
         db.init_db()
 
-        # Load model (sets model.DEMO_MODE)
+        # Load model
         model.load()
 
         # Build UI
         self._build_ui()
 
         # Set initial status
-        if model.DEMO_MODE:
-            self.status_var.set(
-                "Demo mode: no model file found, predictions are fake."
-            )
-        else:
-            self.status_var.set("Model loaded.")
+        self.status_var.set("Model loaded.")
 
         # Populate history on startup
         self._refresh_history()
