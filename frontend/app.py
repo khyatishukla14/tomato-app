@@ -12,11 +12,16 @@ import os
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
+import sys
 
 from PIL import Image, ImageTk
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
 import model
 import db
+
 
 
 class App:
