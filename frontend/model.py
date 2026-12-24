@@ -14,8 +14,9 @@ from pathlib import Path
 DEMO_MODE = True
 _model = None
 _class_names = None
-_MODEL_PATH = Path(__file__).with_name("tomato_model.keras")
-_CLASSES_PATH = Path(__file__).with_name("class_names.json")
+_BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
+_MODEL_PATH = _BACKEND_DIR / "tomato_model_v1.keras"
+_CLASSES_PATH = _BACKEND_DIR / "class_names.json"
 
 # Default class names (10 classes, each prefixed with "Tomato___")
 _DEFAULT_CLASSES = [
